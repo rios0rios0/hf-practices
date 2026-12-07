@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed `.github/copilot-instructions.md`, `.github/skills/code-review/SKILL.md`, and `README.md` to correct the InstaTwit picker arrays, list MapKit and CoreLocation, label `SwitchView` as a view controller, and add the changelog step to the workflow'
+time: '2026-12-07T08:17:27.329961799Z'

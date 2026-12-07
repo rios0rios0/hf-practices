@@ -144,7 +144,7 @@ A review that raises noise gets ignored. Do not report these:
 
 - Anything that amounts to "this is old code". Modernising idiom, renaming identifiers, reformatting, or introducing a framework into a preserved archive is out of scope and destroys the historical record.
 - Mixed Portuguese and English identifiers and UI strings — that is the original code.
-- The absence of tests, linting, or CI.
+- The absence of tests, linting, or a CI build (the workflows never build the code).
 - Duplication between the five sub-projects — they are independent by design.
 - Anything the guide does not require and this file does not list, unless it is a genuine correctness or security defect — say so plainly and label it a Suggestion.
 

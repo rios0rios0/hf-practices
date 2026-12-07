@@ -62,6 +62,7 @@ The most advanced sub-project, implementing:
 - **UIKit** -- `UITableView`, `UIPickerView`, `UINavigationController`, `UIActionSheet`, `UIAlertView`
 - **Core Data** -- `NSManagedObjectContext`, `NSFetchedResultsController`, `NSEntityDescription`
 - **Foundation** -- `NSMutableArray`, `NSDictionary`, plist serialization
+- **MapKit / CoreLocation** -- `MKAnnotation` on the `Fugitive` entity (iBountyHunter)
 - **iOS SDK 5.x** (deployment target era)
 
 ## Project Structure
@@ -72,7 +73,7 @@ hf-practices/
 │   ├── Hello World.xcodeproj/
 │   └── Hello World/
 │       ├── AppDelegate.{h,m}
-│       ├── SwitchView.{h,m}              # Custom view
+│       ├── SwitchView.{h,m}              # UIViewController subclass
 │       ├── SwitchViewController.{h,m}    # Multi-view switcher
 │       ├── ViewController{2..6}.{h,m}    # Individual view controllers
 │       ├── MainWindow.xib
