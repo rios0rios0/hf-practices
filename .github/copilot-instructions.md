@@ -58,7 +58,7 @@ hf-practices/
 │   ├── Hello World.xcodeproj/
 │   └── Hello World/
 │       ├── AppDelegate.{h,m}
-│       ├── SwitchView.{h,m}              # Custom view
+│       ├── SwitchView.{h,m}              # UIViewController subclass
 │       ├── SwitchViewController.{h,m}    # Multi-view switcher
 │       ├── ViewController{2..6}.{h,m}    # Individual view controllers
 │       ├── MainWindow.xib
@@ -119,7 +119,7 @@ hf-practices/
 | **UI Framework** | UIKit -- `UITableView`, `UIPickerView`, `UINavigationController`, `UIActionSheet`, `UIAlertView` |
 | **Persistence** | Plist serialization (`NSMutableArray`, `NSDictionary`) and Core Data (`NSManagedObjectContext`, `NSFetchedResultsController`) |
 | **Networking** | `NSMutableURLRequest` with HTTP POST (Twitter API, InstaTwit) |
-| **Frameworks** | Foundation, UIKit, Core Data |
+| **Frameworks** | Foundation, UIKit, Core Data; MapKit and CoreLocation in iBountyHunter (`Fugitive` conforms to `MKAnnotation`) |
 | **Dependencies** | None -- all sub-projects are self-contained |
 
 ## Architecture and Design Patterns
@@ -136,7 +136,7 @@ hf-practices/
 - **Hello World**: `SwitchViewController` owns and swaps child `UIViewController` instances; each child has its own XIB and is created lazily on first display
 - **iDecide**: single `ViewController` with one `IBAction`; no model layer
 - **DrinkMixer**: `MasterViewController` (table view) owns an `NSMutableArray` of `NSDictionary` entries; `AddViewController` is presented modally, edits the shared `ArrDrinks` array directly (no delegate), and the table reloads in `viewWillAppear:`; data persisted to the bundle's plist via `NSNotificationCenter` on app termination
-- **InstaTwit**: two-component `UIPickerView` backed by `NSArray` literals; network request sent synchronously on main thread (historical anti-pattern)
+- **InstaTwit**: two-component `UIPickerView` backed by two `NSArray`s built with `initWithObjects:` in `viewDidLoad` (no modern literals); network request sent synchronously on main thread (historical anti-pattern)
 - **iBountyHunter**: Core Data stack initialized in `AppDelegate`; `NSFetchedResultsController` with named cache drives both tab view controllers; camera integration via `UIImagePickerController`
 
 ## Coding Conventions
@@ -195,8 +195,9 @@ Every workflow delegates to a shared `rios0rios0/pipelines` reusable workflow an
 4. Make changes to `.h`, `.m`, `.xib`, or plist files
 5. Build (`Cmd+B`) and fix any compiler errors or warnings
 6. Run on the iOS Simulator (`Cmd+R`) and manually verify the expected behaviour
-7. Commit following the [commit conventions](https://github.com/rios0rios0/guide/wiki/Git-Flow)
-8. Open a pull request against `main`
+7. Create a changelog fragment with `chlog new` (see "Changelog (chlog)" below) and stage it with the change
+8. Commit following the [commit conventions](https://github.com/rios0rios0/guide/wiki/Git-Flow)
+9. Open a pull request against `main`
 
 ## Common Tasks
 
