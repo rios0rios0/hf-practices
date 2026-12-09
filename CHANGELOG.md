@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-09
+
+### Changed
+
+- refreshed `.github/copilot-instructions.md`, `.github/skills/code-review/SKILL.md`, and `README.md` to correct the InstaTwit picker arrays, list MapKit and CoreLocation, label `SwitchView` as a view controller, and add the changelog step to the workflow
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.5.2] - 2026-11-04
 
 ### Changed
