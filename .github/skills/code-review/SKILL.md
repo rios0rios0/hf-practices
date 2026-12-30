@@ -163,7 +163,7 @@ A review that raises noise gets ignored. Do not report these:
 - `path/to/file.ext:LINE` — <improvement>
 
 ### Change-control checklist
-- [ ] Changelog entry present for every behavioural change
+- [ ] Changelog fragment under `.changes/unreleased/` present for every change
 - [ ] `README.md` updated if usage, setup, or architecture changed
 - [ ] `AGENTS.md` and `.github/copilot-instructions.md` updated if the workflow, commands, or structure changed
 - [ ] Commit messages follow `type(SCOPE): message` in simple past tense

@@ -11,7 +11,7 @@ Five standalone iOS practice apps in Objective-C, from the "Head First iPhone an
 There is **no build system, package manager, linter, or test suite** — do not look for `make`, `npm`, CI build steps, or a `Tests/` target; none exist. Each sub-project is a self-contained Xcode project.
 
 - Build/run: open a sub-project's `.xcodeproj` in Xcode (e.g. `open "DrinkMixer/DrinkMixer.xcodeproj"`), pick an iOS Simulator target, `Cmd+B` / `Cmd+R`.
-- Validation is **manual only**: build, run on the Simulator, exercise the UI. There is nothing to run from the command line.
+- Validation is **manual only**: build, run on the Simulator, exercise the UI. Nothing builds or tests from the command line.
 - GitHub workflows (all delegating to `rios0rios0/pipelines`) never build or test the code; pull requests are gated by `checks.yaml`, which runs the shared rebase and changelog check.
 
 ## Conventions that differ from modern Objective-C
