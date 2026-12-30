@@ -41,7 +41,7 @@ There is no linter or automated checker. Manual code review is the only validati
 - Build the affected sub-project in Xcode (`Cmd+B`) before submitting changes
 - Run on the iOS Simulator to confirm the UI loads and interactions work (`Cmd+R`)
 - **No automated linting or unit tests exist**, and CI never builds the code (see CI/CD Pipeline below) -- all validation is manual
-- For `DrinkMixer`: verify add/edit/delete drink operations persist across app restarts (plist file)
+- For `DrinkMixer`: verify add/edit/delete drink operations update the list. Changes are written to the bundle's `DrinkDirections.plist` only on `UIApplicationWillTerminateNotification`, which a suspended or killed app never receives, so a relaunch can show the original data -- this is the original code; leave it
 - For `iBountyHunter`: verify Core Data entities load correctly and the tab bar navigation works
 
 ### Expected Timing
@@ -94,6 +94,7 @@ hf-practices/
 │       └── CapturedPhotoViewController.{h,m}     # Camera photo capture
 ├── .changes/unreleased/              # chlog fragments (CHANGELOG.md is generated from them)
 ├── .github/
+│   ├── CODEOWNERS                        # @rios0rios0 owns every path
 │   ├── copilot-instructions.md           # This file
 │   ├── skills/code-review/SKILL.md       # Copilot code-review skill
 │   └── workflows/
